@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#131416">
+  <meta name="description" content="RUBY — ювелирные украшения из серебра с выразительными драгоценными камнями.">
+  <title>RUBY — Fine Jewelry</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <div class="announcement">БЕСПЛАТНАЯ ДОСТАВКА ПРИ ЗАКАЗЕ ОТ 15 000 ₽</div>
+  <header class="site-header">
+    <a class="wordmark" href="#" aria-label="RUBY — на главную">RUBY<span>®</span></a>
+    <button class="menu-toggle" aria-label="Открыть меню" aria-expanded="false">☰</button>
+    <nav class="main-nav" aria-label="Главная навигация">
+      <a href="#catalog" data-filter="all">КОЛЛЕКЦИЯ</a><a href="#catalog" data-filter="rings">КОЛЬЦА</a><a href="#catalog" data-filter="earrings">СЕРЬГИ</a><a href="#catalog" data-filter="pendants">ПОДВЕСКИ</a><a href="#story">О БРЕНДЕ</a>
+    </nav>
+    <div class="header-actions"><button class="icon-button" id="search-toggle" aria-label="Поиск">⌕</button><button class="cart-button" id="cart-open">КОРЗИНА <span id="cart-count">0</span></button></div>
+  </header>
+  <main>
+    <section class="hero">
+      <div class="hero-copy"><p class="eyebrow">FINE JEWELRY / EST. 2025</p><h1>Украшения,<br>которые остаются.</h1><p class="hero-text">Сдержанная выразительность серебра и глубокий цвет натуральных камней. Найдите украшение, которое станет частью вашей истории.</p><a class="button button-red" href="#catalog">СМОТРЕТЬ КОЛЛЕКЦИЮ <span>↗</span></a><div class="hero-note">СЕРЕБРО 925 ПРОБЫ · КАМНИ С ХАРАКТЕРОМ</div></div>
+      <div class="hero-art" role="img" aria-label="Серебряная подвеска с рубиновым камнем"><svg viewBox="0 0 620 520" aria-hidden="true"><defs><linearGradient id="stone" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f0e9e7"/><stop offset=".45" stop-color="#8d8e91"/><stop offset="1" stop-color="#34363a"/></linearGradient><radialGradient id="ruby"><stop stop-color="#ff9aa2"/><stop offset=".35" stop-color="#b20e35"/><stop offset="1" stop-color="#4c061b"/></radialGradient><filter id="shadow"><feGaussianBlur stdDeviation="12"/></filter></defs><rect width="620" height="520" fill="#222326"/><path d="M0 0H620V520H0Z" fill="#343437" opacity=".25"/><path d="M0 0L175 0 0 170Z" fill="#780d2b"/><path d="M210 0Q310 240 410 0" fill="none" stroke="#bfc0c2" stroke-width="3"/><path d="M230 0Q310 225 390 0" fill="none" stroke="#e5e3df" stroke-width="1"/><ellipse cx="310" cy="370" rx="95" ry="25" fill="#080809" opacity=".65" filter="url(#shadow)"/><path d="M278 195L342 195L356 280L310 320L264 280Z" fill="url(#stone)" stroke="#d8d8d7" stroke-width="4"/><path d="M310 222L343 280L310 308L277 280Z" fill="url(#ruby)" stroke="#d6b7b9" stroke-width="3"/><path d="M310 222L310 308M277 280L343 280" stroke="#f4c6cc" opacity=".55" fill="none"/><circle cx="310" cy="195" r="8" fill="#dedbd6"/><path d="M264 280L278 195M356 280L342 195" stroke="#c8c8c8" stroke-width="4"/></svg><span class="art-caption">RUBY NO. 01 — SIGNATURE PIECE</span></div>
+    </section>
+    <section class="catalog section-wrap" id="catalog">
+      <div class="section-heading"><div><p class="eyebrow">ОТКРОЙТЕ ДЛЯ СЕБЯ</p><h2>Избранное из коллекции</h2></div><p class="catalog-count"><span id="visible-count">3</span> ИЗДЕЛИЯ</p></div>
+      <div class="catalog-tools"><div class="filters" role="group" aria-label="Фильтр товаров"><button class="filter active" data-filter="all">ВСЁ</button><button class="filter" data-filter="rings">КОЛЬЦА</button><button class="filter" data-filter="earrings">СЕРЬГИ</button><button class="filter" data-filter="pendants">ПОДВЕСКИ</button></div><label class="search-box" id="search-box"><span>⌕</span><input id="search-input" type="search" placeholder="Найти украшение…" aria-label="Поиск товаров"></label></div>
+      <div class="product-grid" id="product-grid">
+        <article class="product-card" data-category="rings" data-name="Ruby Signet"><div class="product-visual ring-visual"><span class="product-number">01 / КОЛЬЦА</span><svg viewBox="0 0 400 400" aria-label="Серебряное кольцо с рубином"><ellipse cx="200" cy="220" rx="105" ry="66" fill="none" stroke="#c8c9ca" stroke-width="22"/><ellipse cx="200" cy="220" rx="105" ry="66" fill="none" stroke="#f4f4f1" stroke-width="5"/><path d="M168 180L180 130L220 130L232 180" fill="#b9b9ba" stroke="#ededeb" stroke-width="5"/><path d="M200 135L230 170L200 204L170 170Z" fill="#a40d32" stroke="#e5c4ca" stroke-width="5"/><path d="M200 135V204M170 170H230" stroke="#f4a1ad" opacity=".65"/></svg></div><div class="product-info"><div><h3>Ruby Signet</h3><p>Серебро 925 · Рубин</p></div><strong>18 900 ₽</strong></div><button class="add-button" data-add="ring">ДОБАВИТЬ В КОРЗИНУ <span>+</span></button></article>
+        <article class="product-card" data-category="earrings" data-name="Ruby Drops"><div class="product-visual earrings-visual"><span class="product-number">02 / СЕРЬГИ</span><svg viewBox="0 0 400 400" aria-label="Пара серебряных серёг с рубинами"><g fill="none" stroke="#d7d8d8" stroke-width="8"><path d="M145 110V185Q145 210 160 225M255 110V185Q255 210 240 225"/></g><g fill="#a80d32" stroke="#ead1d3" stroke-width="5"><path d="M160 220L190 280L160 330L130 280Z"/><path d="M240 220L270 280L240 330L210 280Z"/></g><g fill="none" stroke="#eee" stroke-width="5"><circle cx="145" cy="105" r="10"/><circle cx="255" cy="105" r="10"/><path d="M160 225L160 245M240 225L240 245"/></g></svg></div><div class="product-info"><div><h3>Ruby Drops</h3><p>Серебро 925 · Пара серёг</p></div><strong>24 500 ₽</strong></div><button class="add-button" data-add="earrings">ДОБАВИТЬ В КОРЗИНУ <span>+</span></button></article>
+        <article class="product-card" data-category="pendants" data-name="Ruby No. 01"><div class="product-visual pendant-visual"><span class="product-number">03 / ПОДВЕСКИ</span><svg viewBox="0 0 400 400" aria-label="Серебряная цепочка с рубиновой подвеской"><path d="M115 35Q200 240 285 35" fill="none" stroke="#d9d9d8" stroke-width="5"/><path d="M122 35Q200 225 278 35" fill="none" stroke="#85878a" stroke-width="2"/><path d="M183 235L217 235L228 280L200 310L172 280Z" fill="#c6c6c6" stroke="#eee" stroke-width="4"/><path d="M200 245L225 280L200 302L175 280Z" fill="#a20d32" stroke="#f0cbd0" stroke-width="4"/><path d="M200 245V302M175 280H225" stroke="#f7a8b2" opacity=".7"/></svg></div><div class="product-info"><div><h3>Ruby No. 01</h3><p>Серебро 925 · Подвеска</p></div><strong>21 900 ₽</strong></div><button class="add-button" data-add="pendant">ДОБАВИТЬ В КОРЗИНУ <span>+</span></button></article>
+      </div><p class="empty-state" id="empty-state" hidden>Ничего не найдено. Попробуйте изменить запрос.</p>
+    </section>
+    <section class="brand-story" id="story"><div><p class="eyebrow">RUBY COLLECTION</p><h2>Тонкие детали.<br>Сильный характер.</h2></div><p>Создано, чтобы носить каждый день — и хранить годами. Украшения RUBY соединяют чистые линии, серебро и выразительные оттенки камней.</p></section>
+  </main>
+  <footer class="site-footer"><a class="wordmark" href="#">RUBY<span>®</span></a><div><a href="#story">О БРЕНДЕ</a><a href="mailto:hello@ruby.example">КОНТАКТЫ</a><a href="#catalog">КАТАЛОГ</a></div><small>© <span id="year"></span> RUBY FINE JEWELRY</small></footer>
+  <div class="drawer-backdrop" id="drawer-backdrop"></div><aside class="cart-drawer" id="cart-drawer" aria-label="Корзина" aria-hidden="true"><div class="drawer-head"><h2>Корзина</h2><button id="cart-close" aria-label="Закрыть корзину">×</button></div><div id="cart-items" class="cart-items"><p class="cart-empty">В корзине пока пусто.</p></div><div class="cart-total"><span>ИТОГО</span><strong id="cart-total">0 ₽</strong></div><button class="button button-red checkout-button" id="checkout">ОФОРМИТЬ ЗАКАЗ</button><p class="checkout-note">Демонстрационный магазин: оформление заказа пока не подключено.</p></aside>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body></html>
