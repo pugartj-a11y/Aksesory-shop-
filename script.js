@@ -1,0 +1,18 @@
+const products={ring:{name:"Ruby Signet",price:18900},earrings:{name:"Ruby Drops",price:24500},pendant:{name:"Ruby No. 01",price:21900}};
+let cart=JSON.parse(localStorage.getItem("ruby-cart")||"[]");
+const money=n=>new Intl.NumberFormat("ru-RU").format(n)+" ₽";
+const count=document.querySelector("#cart-count"),cartItems=document.querySelector("#cart-items"),cartTotal=document.querySelector("#cart-total");
+function saveCart(){localStorage.setItem("ruby-cart",JSON.stringify(cart));renderCart()}
+function renderCart(){count.textContent=cart.reduce((s,i)=>s+i.qty,0);if(!cart.length){cartItems.innerHTML='<p class="cart-empty">В корзине пока пусто.</p>'}else{cartItems.innerHTML=cart.map(i=>'<div class="cart-row"><div><strong>'+i.name+'</strong><p class="cart-empty">'+i.qty+' × '+money(i.price)+'</p></div><div><strong>'+money(i.price*i.qty)+'</strong><br><button data-remove="'+i.id+'">Убрать</button></div></div>').join("")}cartTotal.textContent=money(cart.reduce((s,i)=>s+i.price*i.qty,0))}
+function toast(message){const el=document.querySelector("#toast");el.textContent=message;el.classList.add("show");clearTimeout(window.rubyToast);window.rubyToast=setTimeout(()=>el.classList.remove("show"),2200)}
+document.querySelectorAll("[data-add]").forEach(b=>b.addEventListener("click",()=>{const p=products[b.dataset.add];const item=cart.find(i=>i.id===b.dataset.add);if(item)item.qty++;else cart.push({id:b.dataset.add,...p,qty:1});saveCart();toast(p.name+" добавлено в корзину")}));
+cartItems.addEventListener("click",e=>{const b=e.target.closest("[data-remove]");if(!b)return;cart=cart.filter(i=>i.id!==b.dataset.remove);saveCart()});
+const openCart=()=>document.body.classList.add("cart-open"),closeCart=()=>document.body.classList.remove("cart-open");
+document.querySelector("#cart-open").addEventListener("click",openCart);document.querySelector("#cart-close").addEventListener("click",closeCart);document.querySelector("#drawer-backdrop").addEventListener("click",closeCart);
+document.querySelector("#checkout").addEventListener("click",()=>toast("Демо-версия: приём заказов ещё не подключён."));
+const menu=document.querySelector(".menu-toggle");menu.addEventListener("click",()=>{const open=document.body.classList.toggle("menu-open");menu.setAttribute("aria-expanded",String(open))});
+const filters=[...document.querySelectorAll(".filter")],cards=[...document.querySelectorAll(".product-card")],search=document.querySelector("#search-input");let active="all";
+function applyFilters(){let shown=0;cards.forEach(card=>{const matchCategory=active==="all"||card.dataset.category===active;const matchText=card.dataset.name.toLowerCase().includes(search.value.trim().toLowerCase());const visible=matchCategory&&matchText;card.hidden=!visible;if(visible)shown++});document.querySelector("#visible-count").textContent=shown;document.querySelector("#empty-state").hidden=shown!==0}
+filters.forEach(b=>b.addEventListener("click",()=>{active=b.dataset.filter;filters.forEach(x=>x.classList.toggle("active",x===b));applyFilters()}));
+document.querySelectorAll(".main-nav [data-filter]").forEach(a=>a.addEventListener("click",()=>{active=a.dataset.filter;filters.forEach(x=>x.classList.toggle("active",x.dataset.filter===active));applyFilters();document.body.classList.remove("menu-open")}));
+search.addEventListener("input",applyFilters);document.querySelector("#search-toggle").addEventListener("click",()=>{document.querySelector("#search-box").scrollIntoView({behavior:"smooth",block:"center"});search.focus()});document.querySelector("#year").textContent=new Date().getFullYear();renderCart();
